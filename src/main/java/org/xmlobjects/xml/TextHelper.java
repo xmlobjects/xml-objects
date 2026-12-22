@@ -11,6 +11,7 @@ import javax.xml.datatype.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
+import java.time.Year;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -118,7 +119,9 @@ public class TextHelper {
 
             return OffsetDateTime.of(dateTime, offset != DatatypeConstants.FIELD_UNDEFINED ?
                     ZoneOffset.ofTotalSeconds(offset * 60) :
-                    ZONE_OFFSET_PROVIDER.apply(dateTime));
+                    ZONE_OFFSET_PROVIDER.apply(year != DatatypeConstants.FIELD_UNDEFINED ?
+                            dateTime :
+                            dateTime.withYear(Year.now().getValue())));
         } else {
             return null;
         }

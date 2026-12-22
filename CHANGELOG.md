@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+- Times, days and months without a time offset and year (`xs:time`, `xs:gMonthDay`, `xs:gDay`, `xs:gMonth`) got the
+  offset that the system time zone had in year 0, such as `+00:53:28` for Europe/Berlin. The offset is now determined
+  for the current year.
+
 ## [3.0.0] - 2026-11-23
 
 ### Added

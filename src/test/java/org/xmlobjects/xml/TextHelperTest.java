@@ -12,6 +12,7 @@ import java.time.ZoneOffset;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import java.util.TimeZone;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -83,6 +84,21 @@ class TextHelperTest {
         assertFalse(TextContent.of("1.5").isMarkupFree());
         assertFalse(TextContent.ofList(List.of("a", "b")).isMarkupFree());
         assertFalse(TextContent.absent().isMarkupFree());
+    }
+
+    @Test
+    void offsetOfValuesWithoutOffsetAndYear() {
+        TimeZone timeZone = TimeZone.getDefault();
+        try {
+            TimeZone.setDefault(TimeZone.getTimeZone("Europe/Berlin"));
+            assertEquals(ZoneOffset.ofHours(1), TextContent.of("12:00:00").getAsTime().getOffset());
+            assertEquals(ZoneOffset.ofHours(2), TextContent.of("--07-15").getAsGMonthDay().getOffset());
+            assertEquals(ZoneOffset.ofHours(1), TextContent.of("---15").getAsGDay().getOffset());
+            assertEquals(ZoneOffset.ofHours(2), TextContent.of("2024-07-15T12:00:00").getAsDateTime().getOffset());
+            assertEquals("12:00:00+01:00", TextContent.ofTime(TextContent.of("12:00:00").getAsTime()).get());
+        } finally {
+            TimeZone.setDefault(timeZone);
+        }
     }
 
     @Test
