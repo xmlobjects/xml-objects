@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-27
+
 ### Fixed
 - Times, days and months without a time offset and year (`xs:time`, `xs:gMonthDay`, `xs:gDay`, `xs:gMonth`) got the
   offset that the system time zone had in year 0, such as `+00:53:28` for Europe/Berlin. The offset is now determined
@@ -183,7 +185,8 @@
 
 This is the initial release of xml-objects.
 
-[Unreleased]: https://github.com/xmlobjects/xml-objects/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/xmlobjects/xml-objects/compare/v3.0.1...HEAD
+[3.0.1]: https://github.com/xmlobjects/xml-objects/releases/tag/v3.0.1
 [3.0.0]: https://github.com/xmlobjects/xml-objects/releases/tag/v3.0.0
 [2.0.2]: https://github.com/xmlobjects/xml-objects/releases/tag/v2.0.2
 [2.0.1]: https://github.com/xmlobjects/xml-objects/releases/tag/v2.0.1

@@ -9,7 +9,7 @@ plugins {
 }
 
 group = 'org.xmlobjects'
-version = '3.0.0'
+version = '3.0.1'
 description = 'A simple and lightweight XML-to-object mapping library'
 ext.date = new Date()
 
@@ -34,11 +34,11 @@ repositories {
 
 dependencies {
     api 'org.xmlobjects:object-copier:2.0.0'
-    api 'org.glassfish.jaxb:xsom:4.0.9'
+    api 'org.glassfish.jaxb:xsom:4.0.10'
     api 'org.xmlobjects:classindex:3.13.1'
     annotationProcessor 'org.xmlobjects:classindex:3.13.1'
 
-    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation platform('org.junit:junit-bom:6.1.3')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -48,8 +48,6 @@ tasks.named('test') {
 }
 
 javadoc {
-    // the bundled FastDoubleParser is internal and not documented; its compiled classes are patched
-    // into the module so that references from the documented code still resolve
     exclude 'org/xmlobjects/internal/**'
     dependsOn tasks.named('compileJava')
     options.addStringOption('-patch-module', "org.xmlobjects=${sourceSets.main.java.destinationDirectory.get().asFile}")
